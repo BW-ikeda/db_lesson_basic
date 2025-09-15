@@ -1,0 +1,88 @@
+Q1:CREATE TABLE departments (
+    ->  department_id INT UNSIGNED NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    ->  name VARCHAR(20) NOT NULL,
+    ->  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ->  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    -> );
+
+Q2:ALTER TABLE people ADD COLUMN department_id INT UNSIGNED AFTER email;
+
+Q3: INSERT INTO departments (department_id, name)
+    -> VALUES
+    -> (1, '営業'),
+    -> (2, '開発'),
+    -> (3, '経理'),
+    -> (4, '人事'),
+    -> (5, '情報システム')
+    -> ;
+
+   SELECT * FROM people INNER JOIN departments ON departments.department_id = people.department_id;
+
+     INSERT INTO people (department_id, name, email, age, gender)
+    -> VALUES
+    -> (1, '営業ひとり', 'hitori@beyond-works.co.jp', 65, 1),
+    -> (1, '営業にこ', 'niko@beyond-works.co.jp', 18, 2),
+    -> (1, '営業ひふみ', 'hihumi@beyond-works.co.jp', 58, 1),
+    -> (2, '開発はじめ', 'hajime@beyond-works.co.jp', 33, 1),
+    -> (2, '開発じろう', 'zirou@beyond-works.co.jp', 45, 1),
+    -> (2, '開発みちこ', 'mitiko@beyond-works.co.jp', 48, 2),
+    -> (2, '開発よつは', 'yotuha@beyond-works.co.jp', 21, 2),
+    -> (3, '経理かずお', 'kazuo@beyond-works.co.jp', 32, 1),
+    -> (4, '人事とびこ', 'tobiko@beyond-works.co.jp', 35, 2),
+    -> (5, '情報しんじ', 'sinzi@beyond-works.co.jp', 19, 1);
+
+     INSERT INTO reports (person_id, content)
+    -> VALUES
+    -> (12, '営業ひとりの日報'),
+    -> (13, '営業にこの日報'),
+    -> (14, '営業ひふみの日報'),
+    -> (15, '開発はじめの日報'),
+    -> (16, '開発じろうの日報'),
+    -> (17, '開発みちこの日報'),
+    -> (18, '開発よつはの日報'),
+    -> (19, '経理かずおの日報'),
+    -> (20, '人事とびこの日報'),
+    -> (21, '情報しんじの日報')
+    -> ;
+
+Q4:UPDATE people SET department_id = 1 WHERE person_id = 1;
+     UPDATE people SET department_id = 1 WHERE person_id IN (2,3);
+     UPDATE people SET department_id = 2 WHERE person_id = 4;
+     UPDATE people SET department_id = 3 WHERE person_id IN (6,7);
+     UPDATE people SET department_id = 4 WHERE person_id IN (8.9);
+     UPDATE people SET department_id = 5 WHERE person_id = 11;
+
+Q5:SELECT name, age FROM people WHERE gender = 1 ORDER BY age DESC;
+
+Q6:
+ SELECT
+  `name`, `email`, `age`
+*上記三つのカラムを指定
+
+ FROM
+  `people`
+*peopleテーブルから
+
+WHERE
+  `department_id` = 1
+*指定されたものの中から部署IDが1であるものに限定
+ORDER BY
+  `created_at`;
+*作成日時の昇順で並び替え
+
+Q7:SELECT name FROM people WHERE age BETWEEN 20 AND 29 AND gender = 2
+    -> UNION
+    -> SELECT name FROM people WHERE age BETWEEN 40 AND 49 AND gender = 1;
+
+Q8:SELECT name FROM people WHERE department_id = 1 ORDER BY age ASC;
+
+Q9:SELECT AVG(age) AS average_age FROM people WHERE department_id = 2 GROUP BY gender;
+
+Q10:SELECT p.name, d.department_name, r.content
+    -> FROM people p
+    -> INNER JOIN reports r ON p.person_id = r.person_id
+    -> INNER JOIN departments d ON p.department_id = d.department_id;
+
+Q11:SELECT p.person_id, p.name, r.content 
+FROM people p 
+LEFT OUTER JOIN reports r ON p.person_id = r.person_id WHERE r.content IS NULL;
